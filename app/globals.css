@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base resets ─────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  *:focus-visible {
+    outline: 2px solid theme('colors.brand.blue');
+    outline-offset: 2px;
+  }
+
+  /* Improve tap targets on mobile */
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ─── Component utilities ─────────────────────────────────────────────────── */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-brand-blue text-white font-semibold
+           px-6 py-3 rounded-full
+           transition-all duration-200
+           hover:bg-brand-blue-dark active:scale-95
+           focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-brand-yellow text-brand-black font-semibold
+           px-6 py-3 rounded-full
+           transition-all duration-200
+           hover:bg-brand-yellow-dark active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           border-2 border-brand-blue text-brand-blue font-semibold
+           px-6 py-3 rounded-full
+           transition-all duration-200
+           hover:bg-brand-blue hover:text-white active:scale-95;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-gray-100
+           transition-shadow duration-200 hover:shadow-card-hover;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold text-brand-black leading-tight;
+  }
+
+  .section-subheading {
+    @apply text-lg text-brand-gray mt-2 leading-relaxed;
+  }
+
+  /* Language toggle — ensures adequate tap target */
+  .lang-toggle {
+    @apply flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium
+           text-brand-gray hover:text-brand-blue hover:bg-brand-gray-light
+           transition-colors duration-150 cursor-pointer
+           min-h-[44px] min-w-[44px];
+  }
+
+  /* Allergen badge */
+  .allergen-badge {
+    @apply inline-flex items-center gap-1 text-xs font-semibold
+           bg-red-50 text-red-700 border border-red-200
+           px-2 py-0.5 rounded-full;
+  }
+}
