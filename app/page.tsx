@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Hero from '@/components/home/Hero'
 import NewsCarousel from '@/components/home/NewsCarousel'
+import ClubPromo from '@/components/home/ClubPromo'
+import LocationFinder from '@/components/home/LocationFinder'
 import { getFeaturedNews } from '@/lib/data/news'
 
 export const metadata: Metadata = {
@@ -16,11 +18,8 @@ export default function HomePage() {
     <>
       <Hero />
       <NewsCarousel items={featuredNews} />
-      {/*
-        TODO — next sections:
-        <ClubPromo />
-        <LocationFinder />
-      */}
+      <ClubPromo />
+      <LocationFinder />
     </>
   )
 }
