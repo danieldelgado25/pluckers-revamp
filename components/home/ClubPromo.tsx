@@ -1,21 +1,25 @@
 import Button from '@/components/ui/Button'
-import { Gift, Star, Trophy } from 'lucide-react'
+import { Gift, RotateCcw, Cake } from 'lucide-react'
+
+// Source: pluckers.com/pluckers-club + prize-wheel article (verified May 2026)
+// Tiers: Lite → Legacy → Gold → Platinum → Diamond
+// Annual milestones: 1,000 pts = name on location plaque | 2,500 pts = table named after you
 
 const BENEFITS = [
   {
     icon: Gift,
-    title: 'Free App on Sign-Up',
-    description: 'Join today and get a free appetizer — no purchase required.',
+    title: 'Free App Just for Joining',
+    description: 'Get a free appetizer the moment you enroll — no purchase required.',
   },
   {
-    icon: Star,
-    title: 'Weekly Free Items',
-    description: 'Earn a rotating free appetizer or dessert with two adult entrées.',
+    icon: RotateCcw,
+    title: 'Free Food Every Visit',
+    description: 'Earn a rotating free appetizer or dessert each time you dine in with two adult entrées.',
   },
   {
-    icon: Trophy,
-    title: 'Birthday Perks',
-    description: 'Free meals for you, your partner, and your kids on their birthdays.',
+    icon: Cake,
+    title: 'Birthday Meals for the Whole Family',
+    description: 'Free meals on your birthday, your significant other\'s birthday, and every one of your kids\' birthdays.',
   },
 ] as const
 
@@ -27,22 +31,26 @@ export default function ClubPromo() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
+
           <div>
             <p className="text-brand-yellow font-semibold text-sm uppercase tracking-widest mb-3">
               Pluckers Club
             </p>
             <h2 id="club-promo-heading" className="text-3xl md:text-4xl font-bold leading-tight">
-              Free food. Real rewards.{' '}
-              <span className="text-brand-yellow">Zero cost to join.</span>
+              10% back on every visit.{' '}
+              <span className="text-brand-yellow">Free to join.</span>
             </h2>
             <p className="mt-4 text-white/80 text-lg leading-relaxed">
-              The current site undersells one of the best loyalty programs in
-              casual dining. Earn points every visit, unlock Elite and Legend
-              tiers, and see exactly what membership is worth to you.
+              Earn 1 point for every $1 you spend on food and non-alcoholic drinks.
+              Every 100 points is $10 in credit. Stack that with free birthday meals,
+              a free appetizer on sign-up, and free food every single visit — it adds up fast.
+            </p>
+            <p className="mt-3 text-white/60 text-sm">
+              Reach Gold, Platinum, or Diamond to unlock the Prize Wheel — spin for up to $200 in gift cards or the Mega Prize each visit.
             </p>
             <div className="mt-8">
               <Button href="/club" variant="secondary">
-                Explore Pluckers Club →
+                See How Much You'd Save →
               </Button>
             </div>
           </div>
@@ -62,7 +70,13 @@ export default function ClubPromo() {
                 </div>
               </li>
             ))}
+
+            <li className="px-5 py-3 rounded-2xl bg-white/5 border border-white/10 text-white/60 text-sm">
+              Annual milestones: earn 1,000 pts and your name goes on the plaque at your favorite location.
+              Hit 2,500 pts and a table gets named after you.
+            </li>
           </ul>
+
         </div>
       </div>
     </section>

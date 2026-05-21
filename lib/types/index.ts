@@ -26,6 +26,13 @@ export type EntreeFilter =
   | 'burgers'
   | 'salads'
 
+export type SauceCategory =
+  | 'founders-favorites'
+  | 'buffalo'
+  | 'bbq'
+  | 'asian'
+  | 'dry-rubs'
+
 export interface MenuItem {
   id:          string
   name:        string
@@ -34,25 +41,31 @@ export interface MenuItem {
   category:    MenuCategory
   filter?:     EntreeFilter       // only used for entrees
   calories?:   number
+  // TODO: allergen data needs to be sourced from an up-to-date official source.
+  // The Pluckers allergen PDF is outdated (flags items no longer on the menu).
+  // Do NOT populate from the existing PDF.
   allergens:   AllergenType[]
   spicy?:      boolean
   popular?:    boolean
   imageUrl?:   string
-  // locations where this item may not be available
   unavailableAt?: string[]
 }
 
 export interface Sauce {
-  id:          string
-  name:        string
-  description: string
-  heatLevel:   1 | 2 | 3 | 4 | 5
-  flavor:      SauceFlavor[]
-  imageUrl?:   string
-  isNew?:      boolean
+  id:                 string
+  name:               string
+  description:        string
+  heatLevel:          1 | 2 | 3 | 4 | 5
+  flavor:             SauceFlavor[]
+  sauceCategory:      SauceCategory
+  // Founder's Favorites and some others vary by location
+  selectLocationsOnly?: boolean
+  imageUrl?:          string
+  isNew?:             boolean
   // for sauce recommendation quiz
-  tags:        string[]
-  unavailableAt?: string[]
+  tags:               string[]
+  // specific location IDs where this sauce is NOT available
+  unavailableAt?:     string[]
 }
 
 export type SauceFlavor =
@@ -64,6 +77,7 @@ export type SauceFlavor =
   | 'garlicky'
   | 'citrus'
   | 'herby'
+  | 'spicy'
 
 // ─── News Types ───────────────────────────────────────────────────────────────
 
@@ -87,7 +101,8 @@ export type NewsCategory =
 
 // ─── Pluckers Club / Rewards Types ───────────────────────────────────────────
 
-export type MembershipTier = 'member' | 'elite' | 'legend'
+// Real tier names as of 2026 (Lite → Legacy → Gold → Platinum → Diamond)
+export type MembershipTier = 'lite' | 'legacy' | 'gold' | 'platinum' | 'diamond'
 
 export interface TierBenefit {
   tier:        MembershipTier
@@ -128,6 +143,7 @@ export interface Location {
   phone?:   string
   hours?:   WeeklyHours
   hasPickleball?: boolean
+  addressVerified?: boolean    // false = address needs confirmation against live site
 }
 
 export type Region =

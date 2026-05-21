@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
@@ -10,13 +10,16 @@ const inter = Inter({
   display: 'swap',
 })
 
+export const viewport: Viewport = {
+  themeColor: '#0057a4',
+}
+
 export const metadata: Metadata = {
   title: {
     default: 'Pluckers Wing Bar',
     template: '%s | Pluckers Wing Bar',
   },
   description: 'The best buffalo chicken wings, frozen margaritas, and fried pickles in Texas.',
-  themeColor: '#0057a4',
   openGraph: {
     type: 'website',
     locale: 'en_US',
