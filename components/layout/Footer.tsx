@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { Route } from 'next'
 import { Instagram, Facebook, Twitter } from 'lucide-react'
 
 const FOOTER_LINKS = [
@@ -48,7 +49,7 @@ export default function Footer() {
             {FOOTER_LINKS.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={link.href as Route}
                 className="text-white/70 hover:text-white text-sm py-1 transition-colors"
               >
                 {link.label}

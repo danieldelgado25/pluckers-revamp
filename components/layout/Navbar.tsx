@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import type { Route } from 'next'
 import { Menu, X, Globe, ChevronDown } from 'lucide-react'
 import { clsx } from 'clsx'
 
@@ -40,7 +41,7 @@ export default function Navbar() {
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={link.href as Route}
                 className="text-white/90 hover:text-white hover:bg-white/10
                            px-3 py-2 rounded-md text-sm font-medium
                            transition-colors duration-150
@@ -95,7 +96,7 @@ export default function Navbar() {
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={link.href as Route}
                 className="text-white/90 hover:text-white hover:bg-white/10
                            px-3 py-3 rounded-md text-base font-medium
                            transition-colors duration-150"
