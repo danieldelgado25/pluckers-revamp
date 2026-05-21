@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Hero from '@/components/home/Hero'
+import NewsCarousel from '@/components/home/NewsCarousel'
+import { getFeaturedNews } from '@/lib/data/news'
 
 export const metadata: Metadata = {
   title: 'Pluckers Wing Bar — Best Wings in Texas',
@@ -8,12 +10,14 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
+  const featuredNews = getFeaturedNews()
+
   return (
     <>
       <Hero />
+      <NewsCarousel items={featuredNews} />
       {/*
         TODO — next sections:
-        <NewsCarousel />
         <ClubPromo />
         <LocationFinder />
       */}

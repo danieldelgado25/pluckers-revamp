@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils/cn'
 type BadgeVariant = 'default' | 'category'
 
 interface BadgeProps {
-  children: React.ReactNode
+  children?: React.ReactNode
   variant?: BadgeVariant
   category?: NewsCategory
   className?: string
