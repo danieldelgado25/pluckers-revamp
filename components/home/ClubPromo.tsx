@@ -1,27 +1,18 @@
 import Button from '@/components/ui/Button'
-import { Gift, RotateCcw, Cake } from 'lucide-react'
+import { CLUB_TIERS } from '@/lib/data/club'
+import { cn } from '@/lib/utils/cn'
 
-// Source: pluckers.com/pluckers-club + prize-wheel article (verified May 2026)
-// Tiers: Lite → Legacy → Gold → Platinum → Diamond
-// Annual milestones: 1,000 pts = name on location plaque | 2,500 pts = table named after you
+// Show only currently attainable tiers with known benefits on the homepage teaser.
+const DISPLAY_TIERS = CLUB_TIERS.filter(
+  (t) => t.attainable && t.benefits.length > 0,
+)
 
-const BENEFITS = [
-  {
-    icon: Gift,
-    title: 'Free App Just for Joining',
-    description: 'Get a free appetizer the moment you enroll — no purchase required.',
-  },
-  {
-    icon: RotateCcw,
-    title: 'Free Food Every Visit',
-    description: 'Earn a rotating free appetizer or dessert each time you dine in with two adult entrées.',
-  },
-  {
-    icon: Cake,
-    title: 'Birthday Meals for the Whole Family',
-    description: 'Free meals on your birthday, your significant other\'s birthday, and every one of your kids\' birthdays.',
-  },
-] as const
+const TIER_ACCENT: Record<string, string> = {
+  lite:     'border-brand-gray/30 bg-white/5',
+  gold:     'border-brand-yellow/50 bg-brand-yellow/5',
+  platinum: 'border-blue-300/40 bg-blue-100/5',
+  diamond:  'border-cyan-300/40 bg-cyan-100/5',
+}
 
 export default function ClubPromo() {
   return (
@@ -30,54 +21,61 @@ export default function ClubPromo() {
       className="py-16 bg-brand-blue text-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
 
-          <div>
-            <p className="text-brand-yellow font-semibold text-sm uppercase tracking-widest mb-3">
-              Pluckers Club
-            </p>
-            <h2 id="club-promo-heading" className="text-3xl md:text-4xl font-bold leading-tight">
-              10% back on every visit.{' '}
-              <span className="text-brand-yellow">Free to join.</span>
-            </h2>
-            <p className="mt-4 text-white/80 text-lg leading-relaxed">
-              Earn 1 point for every $1 you spend on food and non-alcoholic drinks.
-              Every 100 points is $10 in credit. Stack that with free birthday meals,
-              a free appetizer on sign-up, and free food every single visit — it adds up fast.
-            </p>
-            <p className="mt-3 text-white/60 text-sm">
-              Reach Gold, Platinum, or Diamond to unlock the Prize Wheel — spin for up to $200 in gift cards or the Mega Prize each visit.
-            </p>
-            <div className="mt-8">
-              <Button href="/club" variant="secondary">
-                See How Much You'd Save →
-              </Button>
-            </div>
-          </div>
-
-          <ul className="grid gap-4">
-            {BENEFITS.map(({ icon: Icon, title, description }) => (
-              <li
-                key={title}
-                className="flex gap-4 p-5 rounded-2xl bg-white/10 border border-white/10"
-              >
-                <div className="flex-shrink-0 w-11 h-11 rounded-full bg-brand-yellow flex items-center justify-center">
-                  <Icon size={22} className="text-brand-black" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg">{title}</h3>
-                  <p className="text-white/70 text-sm mt-1 leading-relaxed">{description}</p>
-                </div>
-              </li>
-            ))}
-
-            <li className="px-5 py-3 rounded-2xl bg-white/5 border border-white/10 text-white/60 text-sm">
-              Annual milestones: earn 1,000 pts and your name goes on the plaque at your favorite location.
-              Hit 2,500 pts and a table gets named after you.
-            </li>
-          </ul>
-
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <p className="text-brand-yellow font-semibold text-sm uppercase tracking-widest mb-3">
+            Pluckers Club
+          </p>
+          <h2 id="club-promo-heading" className="text-3xl md:text-4xl font-bold leading-tight">
+            10% back on every visit.{' '}
+            <span className="text-brand-yellow">Free to start.</span>
+          </h2>
+          <p className="mt-4 text-white/75 text-lg leading-relaxed">
+            Earn 1 point for every $1 you spend on food and non-alcoholic drinks.
+            Every 100 points is $10 in credit. Upgrade to Gold for birthday meals,
+            free food every visit, and the new Prize Wheel.
+          </p>
         </div>
+
+        <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto mb-10">
+          {DISPLAY_TIERS.map((tier) => (
+            <div
+              key={tier.tier}
+              className={cn(
+                'rounded-2xl border p-6 flex flex-col gap-3',
+                TIER_ACCENT[tier.tier] ?? 'border-white/20 bg-white/5',
+              )}
+            >
+              <div className="flex items-baseline gap-3">
+                <h3 className="text-xl font-bold">{tier.displayName}</h3>
+                <span className="text-sm text-white/60">{tier.tagline}</span>
+              </div>
+
+              <ul className="flex flex-col gap-2">
+                {tier.benefits.map((benefit) => (
+                  <li key={benefit} className="flex gap-2 text-sm text-white/85">
+                    <span className="text-brand-yellow mt-0.5 flex-shrink-0" aria-hidden="true">✓</span>
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+
+              {tier.note && (
+                <p className="text-xs text-white/40 mt-auto">{tier.note}</p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <Button href="/club" variant="secondary">
+            See How Much You&apos;d Save →
+          </Button>
+          <p className="mt-3 text-white/40 text-xs">
+            Annual milestones: 1,000 pts = your name on the location plaque · 2,500 pts = a table named after you
+          </p>
+        </div>
+
       </div>
     </section>
   )

@@ -101,14 +101,20 @@ export type NewsCategory =
 
 // ─── Pluckers Club / Rewards Types ───────────────────────────────────────────
 
-// Real tier names as of 2026 (Lite → Legacy → Gold → Platinum → Diamond)
+// Real tier names as of 2026: Lite → Legacy (legacy, unattainable) → Gold → Platinum → Diamond
 export type MembershipTier = 'lite' | 'legacy' | 'gold' | 'platinum' | 'diamond'
 
-export interface TierBenefit {
-  tier:        MembershipTier
-  label:       string
-  description: string
-  icon:        string
+export interface TierInfo {
+  tier:             MembershipTier
+  displayName:      string
+  /** null = free */
+  costPerSixMonths: number | null
+  /** false = this tier no longer accepts new members (Legacy) */
+  attainable:       boolean
+  tagline:          string
+  benefits:         string[]
+  /** additional context shown as a footnote */
+  note?:            string
 }
 
 export interface SavingsInput {
@@ -118,6 +124,8 @@ export interface SavingsInput {
   hasBirthday:     boolean
   hasKids:         number        // number of children
   hasPartner:      boolean
+  /** defaults to 'gold' for the primary savings calculator */
+  tier:            MembershipTier
 }
 
 export interface SavingsResult {
@@ -125,7 +133,10 @@ export interface SavingsResult {
   dollarSavings:   number
   freeMeals:       number
   birthdayValue:   number
-  totalValue:      number
+  /** annual membership cost (0 for Lite, $20 for Gold, etc.) */
+  membershipCost:  number
+  /** total gross value minus membership cost */
+  netValue:        number
 }
 
 // ─── Location Types ───────────────────────────────────────────────────────────
