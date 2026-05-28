@@ -10,11 +10,11 @@
 
 ## Background
 
-I'm a junior Computer Science student and a server at Pluckers Wing Bar in San Marcos, TX. After noticing issues with the website that directly affect the guest experience — and hearing feedback from customers firsthand — I decided to do something about it rather than just complain.
+I'm a junior Computer Science student and a server at Pluckers Wing Bar in San Marcos, TX. After noticing issues with the website that directly affect the guest experience.
 
-I spent a day going through every page on pluckers.com and documented 44 issues across 11 sections. Some are minor polish items. Some, like critically outdated allergen and nutritional PDFs listing menu items that haven't been served in years, are urgent. The full audit is in [AUDIT.md](./AUDIT.md).
+I spent a day going through every page on pluckers.com and documented issues across sections. Some are minor polish items. Some, like critically outdated allergen and nutritional PDFs listing menu items that haven't been served in years, are urgent.
 
-This repository is my summer project between my junior and senior year. The goal is to build a production-quality redesign and present it to Pluckers corporate as a working proof of concept — not a pitch deck, but an actual deployed site with real features their current platform doesn't have.
+This repository is my summer project between my junior and senior year. The goal is to build a production-quality redesign and present it to Pluckers corporate as a working proof of concept.
 
 ---
 
@@ -25,13 +25,13 @@ The current site does its job, but only barely. It gets visitors to a menu and a
 This redesign is built around three goals:
 
 **1. Make it feel alive.**  
-The homepage should feel like Pluckers: loud, fun, confident. A dynamic news carousel surfacing promotions and events on entry. High-quality food photography. Energy.
+The homepage should feel like Pluckers: loud, fun, confident. A dynamic news carousel surfacing promotions and events on entry. High-quality food photography.
 
 **2. Actually sell the rewards program.**  
-The Pluckers Club is genuinely excellent — free meals, birthday perks for the whole family, challenges, table naming rights at 2,500 points. The current page undersells it badly. This version leads with an interactive savings calculator so guests can see exactly what membership is worth to them personally, based on how often they visit.
+The Pluckers Club is genuinely excellent. Free meals, birthday perks for the whole family, challenges, etc. The current page undersells it. This version leads with an interactive savings calculator so guests can see exactly what membership is worth to them personally, based on how often they visit.
 
 **3. Fix what's broken.**  
-Spanish language support that actually works across every page. Allergen information that's accurate and readable. A menu that doesn't require infinite scrolling. A navigation bar that doesn't have 12 competing items.
+Spanish language support that actually works across every page. Allergen information that's accurate and readable. A menu that doesn't require so much scrolling. A navigation bar that doesn't have 12 competing items.
 
 ---
 
