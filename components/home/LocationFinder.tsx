@@ -3,11 +3,9 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import type { Route } from 'next'
-import { MapPin, Phone, Search } from 'lucide-react'
+import { MapPin, Phone, Search, ArrowRight } from 'lucide-react'
 import type { Location } from '@/lib/types'
 import { LOCATIONS, searchLocations } from '@/lib/data/locations'
-import Card from '@/components/ui/Card'
-import Button from '@/components/ui/Button'
 
 export default function LocationFinder() {
   const [query, setQuery] = useState('')
@@ -20,44 +18,46 @@ export default function LocationFinder() {
   return (
     <section
       aria-labelledby="location-finder-heading"
-      className="py-16 bg-white"
+      className="bg-white relative"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 id="location-finder-heading" className="section-heading">
-            Find Your Pluckers
-          </h2>
-          <p className="section-subheading">
-            Search by city to find hours, directions, and store-specific info.
-          </p>
-        </div>
+      <div className="container-page py-20 sm:py-24 lg:py-28">
 
-        <div className="max-w-xl mx-auto mb-8">
-          <label htmlFor="location-search" className="sr-only">
-            Search locations by city
-          </label>
-          <div className="relative">
-            <Search
-              size={20}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-gray pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              id="location-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by city (e.g. Austin, San Marcos)..."
-              className="w-full pl-12 pr-4 py-3 rounded-full border-2 border-brand-gray-light
-                         focus:border-brand-blue focus:outline-none text-brand-black
-                         placeholder:text-brand-gray/60 transition-colors"
-            />
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end mb-10 lg:mb-12">
+          <div className="lg:col-span-6">
+            <p className="eyebrow">35 stops across Texas</p>
+            <h2 id="location-finder-heading" className="heading-section mt-3 text-brand-black">
+              <span className="accent-underline">Find</span> your Pluckers.
+            </h2>
+            <p className="mt-4 text-brand-gray text-lg leading-relaxed max-w-md">
+              Search by city to find hours, directions, and store-specific specials.
+            </p>
+          </div>
+
+          <div className="lg:col-span-6">
+            <label htmlFor="location-search" className="sr-only">
+              Search locations by city
+            </label>
+            <div className="relative">
+              <Search
+                size={20}
+                className="absolute left-5 top-1/2 -translate-y-1/2 text-brand-gray pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                id="location-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search by city, store, or region…"
+                className="input-pill pl-12 py-4 text-base shadow-card"
+              />
+            </div>
           </div>
         </div>
 
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 mb-10">
           {results.length === 0 ? (
-            <li className="col-span-full text-center text-brand-gray py-8">
+            <li className="col-span-full text-center text-brand-gray py-12">
               No locations found for &ldquo;{query}&rdquo;. Try a different city.
             </li>
           ) : (
@@ -70,9 +70,10 @@ export default function LocationFinder() {
         </ul>
 
         <div className="text-center">
-          <Button href="/locations" variant="outline">
-            See All Locations
-          </Button>
+          <Link href={'/locations' as Route} className="btn-outline">
+            See All {LOCATIONS.length} Locations
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
@@ -81,35 +82,43 @@ export default function LocationFinder() {
 
 function LocationCard({ location }: { location: Location }) {
   return (
-    <Card className="p-5 h-full flex flex-col gap-3" hover>
-      <h3 className="font-bold text-brand-black text-lg">{location.name}</h3>
-      <div className="flex gap-2 text-sm text-brand-gray">
+    <div className="card card-hover h-full p-6 flex flex-col gap-3 relative">
+      {location.hasPickleball && (
+        <span className="absolute top-4 right-4 text-[10px] font-bold uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-2.5 py-1 rounded-full">
+          Pickleball
+        </span>
+      )}
+
+      <h3 className="font-display uppercase text-2xl text-brand-black leading-none mt-1 pr-12">
+        {location.name}
+      </h3>
+
+      <div className="flex gap-2 text-sm text-brand-gray mt-1">
         <MapPin size={16} className="flex-shrink-0 mt-0.5 text-brand-blue" aria-hidden="true" />
         <address className="not-italic leading-relaxed">
           {location.address}<br />
           {location.city}, {location.state} {location.zip}
         </address>
       </div>
+
       {location.phone && (
         <a
           href={`tel:${location.phone.replace(/\D/g, '')}`}
-          className="flex items-center gap-2 text-sm text-brand-blue font-medium hover:underline"
+          className="flex items-center gap-2 text-sm text-brand-blue font-semibold hover:underline"
         >
           <Phone size={14} aria-hidden="true" />
           {location.phone}
         </a>
       )}
-      {location.hasPickleball && (
-        <span className="text-xs font-semibold text-brand-orange bg-brand-orange/10 px-2 py-1 rounded-full w-fit">
-          Pickleball Courts
-        </span>
-      )}
+
       <Link
         href={`/locations/${location.id}` as Route}
-        className="text-sm font-semibold text-brand-blue mt-auto hover:underline min-h-0 min-w-0"
+        className="flex items-center gap-1 text-sm font-bold uppercase tracking-wide text-brand-blue mt-auto pt-2
+                   hover:gap-2 transition-all"
       >
-        Store details →
+        Store details
+        <ArrowRight size={14} aria-hidden="true" />
       </Link>
-    </Card>
+    </div>
   )
 }
