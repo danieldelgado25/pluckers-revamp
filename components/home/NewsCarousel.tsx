@@ -63,10 +63,10 @@ export default function NewsCarousel({ items }: NewsCarouselProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
           <div>
-            <h2 id="news-carousel-heading" className="section-heading">
+            <h2 id="news-carousel-heading" className="heading-section text-brand-black">
               What&apos;s Happening
             </h2>
-            <p className="section-subheading">
+            <p className="mt-2 text-brand-gray text-lg leading-relaxed">
               Promotions, new menu items, and events — updated regularly.
             </p>
           </div>
