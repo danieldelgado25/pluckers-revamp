@@ -165,7 +165,6 @@ export type Region =
   | 'college-station'
   | 'san-marcos'
   | 'killeen'
-  | 'baton-rouge'
 
 export interface WeeklyHours {
   monday:    string
