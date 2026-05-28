@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Hero from '@/components/home/Hero'
-import NewsCarousel from '@/components/home/NewsCarousel'
+import QuickLinksStrip from '@/components/home/QuickLinksStrip'
+import HomeStoreCTA from '@/components/home-store/HomeStoreCTA'
 import ClubPromo from '@/components/home/ClubPromo'
 import LocationFinder from '@/components/home/LocationFinder'
 import { getFeaturedNews } from '@/lib/data/news'
@@ -16,8 +17,9 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero />
-      <NewsCarousel items={featuredNews} />
+      <Hero items={featuredNews} />
+      <QuickLinksStrip />
+      <HomeStoreCTA />
       <ClubPromo />
       <LocationFinder />
     </>
