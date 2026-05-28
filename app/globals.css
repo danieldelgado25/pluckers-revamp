@@ -8,70 +8,247 @@
     scroll-behavior: smooth;
   }
 
-  *:focus-visible {
-    outline: 2px solid theme('colors.brand.blue');
-    outline-offset: 2px;
+  body {
+    font-family: theme('fontFamily.sans');
   }
 
-  /* Improve tap targets on mobile */
-  button, a, [role="button"] {
-    min-height: 44px;
-    min-width: 44px;
+  *:focus-visible {
+    outline: 2px solid theme('colors.brand.yellow');
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Adequate tap targets without forcing every inline element to be huge.
+     Components opt in by adding `min-h-[44px]` where needed. */
+  @media (hover: none) and (pointer: coarse) {
+    button, a[role="button"], [role="button"] {
+      min-height: 44px;
+    }
+  }
+
+  ::selection {
+    background-color: theme('colors.brand.yellow');
+    color: theme('colors.brand.black');
   }
 }
 
 /* ─── Component utilities ─────────────────────────────────────────────────── */
 @layer components {
+
+  /* ── Typography ─────────────────────────────────────────────────────────── */
+  .font-display {
+    font-family: theme('fontFamily.display');
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  .heading-hero {
+    @apply font-display uppercase
+           text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem]
+           leading-[0.95] tracking-tightest;
+  }
+
+  .heading-section {
+    @apply font-display uppercase
+           text-3xl sm:text-4xl md:text-5xl
+           leading-[1] tracking-tight;
+  }
+
+  .heading-sub {
+    @apply font-display uppercase
+           text-2xl sm:text-3xl
+           leading-tight tracking-tight;
+  }
+
+  .eyebrow {
+    @apply font-sans uppercase font-bold
+           text-xs sm:text-sm tracking-[0.2em] text-brand-orange;
+  }
+
+  /* ── Buttons (pill style, bigger by default) ────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap
+           font-bold uppercase tracking-wide
+           px-6 py-3.5 rounded-full
+           text-sm sm:text-base
+           transition-all duration-200 ease-out
+           focus-visible:ring-4 focus-visible:ring-offset-2
+           focus-visible:ring-offset-transparent
+           active:scale-[0.97];
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2
-           bg-brand-blue text-white font-semibold
-           px-6 py-3 rounded-full
-           transition-all duration-200
-           hover:bg-brand-blue-dark active:scale-95
-           focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2;
+    @apply btn bg-brand-blue text-white
+           shadow-pill-blue
+           hover:bg-brand-blue-dark hover:shadow-card-hover
+           focus-visible:ring-brand-blue/40;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2
-           bg-brand-yellow text-brand-black font-semibold
-           px-6 py-3 rounded-full
-           transition-all duration-200
-           hover:bg-brand-yellow-dark active:scale-95;
+    @apply btn bg-brand-yellow text-brand-black
+           shadow-pill-yellow
+           hover:bg-brand-yellow-dark hover:shadow-card-hover
+           focus-visible:ring-brand-yellow/50;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2
-           border-2 border-brand-blue text-brand-blue font-semibold
-           px-6 py-3 rounded-full
-           transition-all duration-200
-           hover:bg-brand-blue hover:text-white active:scale-95;
+    @apply btn border-2 border-brand-blue text-brand-blue bg-transparent
+           hover:bg-brand-blue hover:text-white
+           focus-visible:ring-brand-blue/40;
   }
 
+  .btn-outline-white {
+    @apply btn border-2 border-white text-white bg-transparent
+           hover:bg-white hover:text-brand-blue
+           focus-visible:ring-white/60;
+  }
+
+  .btn-ghost {
+    @apply btn bg-white/10 text-white backdrop-blur-sm
+           hover:bg-white/20
+           focus-visible:ring-white/50;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-xs sm:text-sm;
+  }
+
+  .btn-lg {
+    @apply px-8 py-4 text-base sm:text-lg;
+  }
+
+  /* ── Cards ──────────────────────────────────────────────────────────────── */
   .card {
-    @apply bg-white rounded-2xl shadow-card border border-gray-100
-           transition-shadow duration-200 hover:shadow-card-hover;
+    @apply bg-white rounded-2xl shadow-card border border-black/5
+           transition-all duration-200;
   }
 
-  .section-heading {
-    @apply text-3xl md:text-4xl font-bold text-brand-black leading-tight;
+  .card-hover {
+    @apply hover:shadow-card-hover hover:-translate-y-0.5;
   }
 
-  .section-subheading {
-    @apply text-lg text-brand-gray mt-2 leading-relaxed;
+  .card-lift {
+    @apply hover:shadow-card-lift hover:-translate-y-1;
   }
 
-  /* Language toggle — ensures adequate tap target */
-  .lang-toggle {
-    @apply flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium
-           text-brand-gray hover:text-brand-blue hover:bg-brand-gray-light
-           transition-colors duration-150 cursor-pointer
-           min-h-[44px] min-w-[44px];
+  /* Chip / quick-link card */
+  .chip-card {
+    @apply relative flex flex-col items-center justify-center gap-3
+           bg-white rounded-2xl
+           px-4 py-6 sm:py-8
+           shadow-card border border-black/5
+           transition-all duration-200 ease-out
+           hover:shadow-card-lift hover:-translate-y-1
+           focus-visible:-translate-y-1 focus-visible:shadow-card-lift;
   }
 
-  /* Allergen badge */
+  /* ── Sections ───────────────────────────────────────────────────────────── */
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .section-tight {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .container-page {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Decorative ─────────────────────────────────────────────────────────── */
+  /* Yellow underline accent for headlines */
+  .accent-underline {
+    background-image: linear-gradient(transparent 78%, theme('colors.brand.yellow') 78%, theme('colors.brand.yellow') 96%, transparent 96%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 0 0.15em;
+  }
+
+  /* Cream textured page background */
+  .bg-cream-texture {
+    @apply bg-brand-cream bg-cream-speckle bg-speckle;
+  }
+
+  /* Brand triple-stripe (red / yellow / blue) — small decorative bar */
+  .brand-stripe {
+    background: linear-gradient(
+      to right,
+      theme('colors.brand.red')    0%,
+      theme('colors.brand.red')    33.33%,
+      theme('colors.brand.yellow') 33.33%,
+      theme('colors.brand.yellow') 66.66%,
+      theme('colors.brand.blue')   66.66%,
+      theme('colors.brand.blue')   100%
+    );
+  }
+
+  /* Photo frame placeholder — for promo images yet to be uploaded */
+  .photo-frame {
+    @apply relative bg-brand-cream-dark rounded-xl overflow-hidden
+           ring-1 ring-black/5
+           flex items-center justify-center text-brand-gray;
+  }
+
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(135deg, transparent 49%, rgba(0,0,0,0.04) 49%, rgba(0,0,0,0.04) 51%, transparent 51%);
+    background-size: 18px 18px;
+    pointer-events: none;
+  }
+
+  /* Allergen badge — keep, but updated */
   .allergen-badge {
     @apply inline-flex items-center gap-1 text-xs font-semibold
            bg-red-50 text-red-700 border border-red-200
            px-2 py-0.5 rounded-full;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply relative inline-flex items-center
+           text-white/90 hover:text-white
+           font-semibold text-[15px]
+           px-4 py-2 rounded-lg
+           transition-colors duration-150;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.35rem;
+    height: 3px;
+    background-color: theme('colors.brand.yellow');
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 200ms ease-out;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Pill input */
+  .input-pill {
+    @apply w-full px-5 py-3.5 rounded-full
+           bg-white border-2 border-brand-cream-dark
+           text-brand-black placeholder:text-brand-gray/60
+           focus:border-brand-blue focus:outline-none
+           transition-colors duration-150;
+  }
+}
+
+/* ─── Motion preferences ──────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
